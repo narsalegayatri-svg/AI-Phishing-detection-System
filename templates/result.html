@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}
+Scan Result
+{% endblock %}
+
+{% block content %}
+
+<div class="result-container">
+
+    <div class="page-header">
+        <h1>Scan Report</h1>
+    </div>
+
+    <!-- ================= BASIC URL DETAILS ================= -->
+
+    <div class="result-card">
+
+        <h2>URL Information</h2>
+
+        <table class="result-table">
+
+            <tr>
+                <td>Scanned URL</td>
+                <td>
+                    <a href="{{ url }}" target="_blank">
+                        {{ url }}
+                    </a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>URL Status</td>
+                <td>
+                    {% if valid %}
+                        <span class="badge success">Valid URL</span>
+                    {% else %}
+                        <span class="badge danger">Invalid URL</span>
+                    {% endif %}
+                </td>
+            </tr>
+
+            <tr>
+                <td>URL Length</td>
+                <td>{{ length }} Characters</td>
+            </tr>
+
+            <tr>
+                <td>Length Status</td>
+                <td>{{ length_status }}</td>
+            </tr>
+
+            <tr>
+                <td>HTTPS</td>
+
+                <td>
+
+                    {% if https_status=="Secure" %}
+                        <span class="badge success">Secure</span>
+                    {% else %}
+                        <span class="badge danger">Not Secure</span>
+                    {% endif %}
+
+                </td>
+            </tr>
+
+            <tr>
+                <td>IP Address</td>
+
+                <td>
+
+                    {% if ip_address %}
+                        <span class="badge warning">IP Address Used</span>
+                    {% else %}
+                        Domain Name Used
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            <tr>
+                <td>Special Characters</td>
+                <td>{{ special_count }}</td>
+            </tr>
+
+            <tr>
+                <td>Special Character Status</td>
+                <td>{{ special_status }}</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+
+    <!-- ================= WEBSITE DETAILS ================= -->
+
+    <div class="result-card">
+
+        <h2>Website Details</h2>
+
+        <table class="result-table">
+
+            <tr>
+                <td>Domain</td>
+                <td>{{ website_info.domain }}</td>
+            </tr>
+
+            <tr>
+                <td>IP Address</td>
+                <td>{{ website_info.ip_address }}</td>
+            </tr>
+
+            <tr>
+                <td>SSL Status</td>
+                <td>{{ website_info.ssl_status }}</td>
+            </tr>
+
+            <tr>
+                <td>Registrar</td>
+                <td>{{ website_info.registrar }}</td>
+            </tr>
+
+            <tr>
+                <td>Domain Age</td>
+                <td>{{ website_info.domain_age }}</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+
+    <!-- ================= SUMMARY ================= -->
+
+    <div class="prediction-grid">
+
+        <div class="summary-card">
+
+            <h3>AI Prediction</h3>
+
+            {% if ai_prediction=="Safe" %}
+                <div class="safe-text">Safe</div>
+            {% else %}
+                <div class="danger-text">Phishing</div>
+            {% endif %}
+
+        </div>
+
+        <div class="summary-card">
+
+            <h3>Final Result</h3>
+
+            {% if prediction=="Safe" %}
+                <div class="safe-text">Safe</div>
+            {% elif prediction=="Suspicious" %}
+                <div class="warning-text">Suspicious</div>
+            {% else %}
+                <div class="danger-text">Phishing</div>
+            {% endif %}
+
+        </div>
+
+        <div class="summary-card">
+
+            <h3>Confidence</h3>
+
+            <div class="score">{{ confidence }}%</div>
+
+        </div>
+
+        <div class="summary-card">
+
+            <h3>Security Score</h3>
+
+            <div class="score">{{ security_score }}/100</div>
+
+        </div>
+
+    </div>
+
+
+
+
+    <!-- ================= RECOMMENDATIONS ================= -->
+
+    <div class="result-card">
+
+        <h2>Security Recommendations</h2>
+
+        <ul>
+
+            {% for recommendation in recommendations %}
+
+            <li>{{ recommendation }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+
+    <div class="center-btn">
+
+        <a href="/scanner">
+
+            <button>
+
+                Scan Another Website
+
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

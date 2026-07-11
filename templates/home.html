@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-text">
+
+            <span class="hero-tag">
+                AI Powered Security
+            </span>
+
+            <h1>
+                AI Powered Phishing Website Detection System
+            </h1>
+
+            <p>
+                Detect phishing websites using Machine Learning, URL analysis,
+                domain intelligence, and cybersecurity-based feature extraction.
+            </p>
+
+            <a href="/scanner" class="hero-btn">
+                <button>Start Scanning</button>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="features">
+
+    <div class="card">
+
+        <i class="fa-solid fa-link feature-icon"></i>
+
+        <h2>URL Analysis</h2>
+
+        <p>
+            Analyze URL structure, length, HTTPS usage,
+            suspicious keywords, redirects, and other indicators.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <i class="fa-solid fa-brain feature-icon"></i>
+
+        <h2>AI Detection</h2>
+
+        <p>
+            Predict whether a website is Safe or Phishing using
+            a trained Random Forest Machine Learning model.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <i class="fa-solid fa-shield-halved feature-icon"></i>
+
+        <h2>Security Report</h2>
+
+        <p>
+            Generate a detailed report including website information,
+            confidence score, security score, and recommendations.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="stats">
+
+    <div class="stat-card">
+        <h2>787K+</h2>
+        <p>URLs Processed</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>93.4%</h2>
+        <p>Model Accuracy</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>36</h2>
+        <p>Extracted Features</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>Random Forest</h2>
+        <p>Machine Learning Model</p>
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}
+URL Scanner
+{% endblock %}
+
+{% block content %}
+
+<section class="scanner-container">
+
+    <div class="scanner-card">
+
+        <span class="scanner-tag">
+            
+        </span>
+
+        <h1>Website URL Scanner</h1>
+
+        <p>
+            Enter a website URL below.
+        </p>
+
+        <form action="/result" method="POST">
+
+            <div class="input-group">
+
+                
+
+                <input
+                    type="url"
+                    name="url"
+                    placeholder="https://example.com"
+                    autocomplete="off"
+                    required>
+
+            </div>
+
+            <button type="submit">
+                Scan Website
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<section class="features">
+
+    <div class="card">
+
+        <i class="fa-solid fa-link feature-icon"></i>
+
+        <h2>URL Analysis</h2>
+
+        <p>
+            Examines the website URL structure, length, redirects,
+            and suspicious patterns.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <i class="fa-solid fa-lock feature-icon"></i>
+
+        <h2>HTTPS Verification</h2>
+
+        <p>
+            Checks whether the website uses a secure HTTPS connection
+            and validates basic SSL information.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <i class="fa-solid fa-brain feature-icon"></i>
+
+        <h2>AI Prediction</h2>
+
+        <p>
+            Uses a trained Random Forest model to classify the website
+            as Safe or Phishing.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}
